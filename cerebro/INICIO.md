@@ -10,4 +10,5 @@
 ## Lo que estoy construyendo
 - [[hilos-abiertos]] — proyecto renacer-omnisalud, qué está en progreso ahora
 - [[programa-mentoria]] — estructura del programa de mentoría (webinar + 3 meses grupal)
-- [[como-conectar-2clicks]] — conector que guarda en el cerebro lo que pasa en 2Clicks (mi CRM de embudos)
+- [[como-conectar-2clicks]] — conector que guarda en el cerebro lo que pasa en 2Clicks (mi CRM de embudos), y me avisa por email cuando hay un pago
+- [[como-funciona-redes]] — flujo para revisar, mejorar y publicar contenido en Instagram, Facebook, TikTok y YouTube

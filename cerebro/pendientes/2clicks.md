@@ -15,5 +15,13 @@ Vuelve a [[INICIO]] · Enlaza con [[2clicks-indice]] · [[como-conectar-2clicks]
 - **Dónde va a correr el receptor.** Necesita estar prendido y con una URL
   pública (vía `cloudflared`/`ngrok`, o un servidor pequeño siempre
   encendido) para que 2Clicks le pueda pegar. Falta decidir cuál.
+- **Configurar el correo para avisos de pago.** Edgar pidió que le avisen
+  por email cuando 2Clicks reporte un pago — falta sacar una contraseña de
+  aplicación (Gmail u otro proveedor) y definir las variables
+  `CEREBRO_EMAIL_*`. Ver [[como-conectar-2clicks]] sección 5.
+- **Confirmar cómo se ve un pago real en 2Clicks.** El receptor adivina que
+  algo es un pago por el nombre del evento o por si trae un campo de monto
+  — falta ver un webhook de pago real para confirmar que sí lo detecta y
+  que los datos (monto, moneda, contacto) salen bien.
 
 _Última actualización: 2026-08-31._

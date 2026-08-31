@@ -73,7 +73,39 @@ La primera vez que llegue un webhook real, revisa la nota que se generó en
 ajusto `construir_nota()` en `webhook_2clicks.py` a los nombres de campo
 reales.
 
+## 5. Aviso por email cuando hay un pago
+
+Si el evento que llega parece un pago (el nombre incluye "payment"/"pago"/
+"invoice"/"purchase"/"sale"/"charge"/"compra"/"venta", o trae un monto), el
+receptor además guarda el pago en `cerebro/2clicks/pagos.md` y **manda un
+correo** — si configuraste SMTP:
+
+```bash
+export CEREBRO_EMAIL_SMTP_HOST="smtp.gmail.com"
+export CEREBRO_EMAIL_SMTP_PUERTO="587"
+export CEREBRO_EMAIL_USUARIO="tu-correo@gmail.com"
+export CEREBRO_EMAIL_PASSWORD="tu-contraseña-de-aplicación"
+export CEREBRO_EMAIL_DESTINATARIO="edgarajanel@gmail.com"   # a dónde llega el aviso
+```
+
+Con Gmail no sirve tu contraseña normal — necesitas una **contraseña de
+aplicación**:
+1. Activa la verificación en 2 pasos en tu cuenta de Google (si no la
+   tienes).
+2. Ve a [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords),
+   crea una para "Correo", y usa esos 16 caracteres como
+   `CEREBRO_EMAIL_PASSWORD`.
+
+Si usas otro proveedor de correo, el mismo patrón aplica — solo cambia
+`CEREBRO_EMAIL_SMTP_HOST`/`PUERTO` por los de tu proveedor.
+
+Sin esas variables, el pago se sigue guardando en `pagos.md` y en su nota
+propia — solo que no llega el correo, y el receptor lo avisa por su propia
+consola.
+
 ## Ver también
 - [[2clicks-indice]] — lista de todos los eventos recibidos.
 - [[como-funciona-mi-cerebro]] — la regla general de cómo se guarda el
   conocimiento en este cerebro.
+- [[como-conectar-redes]] — el mismo patrón, para publicar en redes
+  sociales.

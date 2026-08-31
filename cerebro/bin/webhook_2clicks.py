@@ -23,12 +23,30 @@ No hay documentación oficial de 2Clicks a la mano, así que este script
 adivina nombres de campo comunes y, si no los encuentra, igual guarda el
 JSON crudo completo para no perder nada. Ver detalles en
 ~/cerebro/2clicks/como-conectar-2clicks.md.
+
+## Avisos de pago por email
+Si el evento parece un pago (el nombre del evento incluye "payment"/"pago"/
+"invoice"/"purchase"/"sale"/"charge"/"compra"/"venta", o el payload trae un
+monto), además de la nota se manda un correo -- si configuraste SMTP:
+
+    CEREBRO_EMAIL_SMTP_HOST         ej. smtp.gmail.com
+    CEREBRO_EMAIL_SMTP_PUERTO       default 587
+    CEREBRO_EMAIL_USUARIO           la cuenta que manda el correo
+    CEREBRO_EMAIL_PASSWORD          su contraseña de aplicación (no la normal)
+    CEREBRO_EMAIL_DESTINATARIO      a dónde avisar (default: el mismo USUARIO)
+
+Sin esas variables, el pago se guarda igual (nota + `2clicks/pagos.md`) pero
+no se manda el correo -- lo avisa por stderr. Ver
+~/cerebro/2clicks/como-conectar-2clicks.md para cómo sacar una contraseña de
+aplicación de Gmail (u otro proveedor).
 """
 import json
 import os
+import smtplib
 import subprocess
 import sys
 from datetime import datetime, timezone
+from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
@@ -37,6 +55,14 @@ CEREBRO = Path.home() / "cerebro"
 CARPETA = CEREBRO / "2clicks"
 PUERTO = int(os.environ.get("CEREBRO_2CLICKS_PUERTO", "8765"))
 TOKEN = os.environ.get("CEREBRO_2CLICKS_TOKEN", "")
+
+EMAIL_HOST = os.environ.get("CEREBRO_EMAIL_SMTP_HOST", "")
+EMAIL_PUERTO = int(os.environ.get("CEREBRO_EMAIL_SMTP_PUERTO", "587"))
+EMAIL_USUARIO = os.environ.get("CEREBRO_EMAIL_USUARIO", "")
+EMAIL_PASSWORD = os.environ.get("CEREBRO_EMAIL_PASSWORD", "")
+EMAIL_DESTINATARIO = os.environ.get("CEREBRO_EMAIL_DESTINATARIO", "") or EMAIL_USUARIO
+
+PALABRAS_PAGO = ("payment", "pago", "invoice", "purchase", "sale", "charge", "compra", "venta")
 
 
 def slug(texto: str) -> str:
@@ -117,11 +143,80 @@ def actualizar_indice(nombre_archivo: str, evento: str) -> None:
         f.write("- %s — %s — [[%s]]\n" % (ahora, evento, nombre_archivo[:-3]))
 
 
+def es_pago(evento: str, payload: dict) -> bool:
+    if any(p in evento.lower() for p in PALABRAS_PAGO):
+        return True
+    monto = primero(payload, "amount", "monto", "total", "price", "payment.amount",
+                     "invoice.amount")
+    return monto is not None
+
+
+def registrar_pago(nombre_archivo: str, evento: str, payload: dict) -> dict:
+    monto = primero(payload, "amount", "monto", "total", "price", "payment.amount",
+                     "invoice.amount")
+    moneda = primero(payload, "currency", "moneda", "payment.currency") or ""
+    contacto = primero(payload, "contact.name", "contact.full_name", "name", "full_name") \
+        or "sin nombre"
+
+    pagos = CARPETA / "pagos.md"
+    if not pagos.exists():
+        pagos.write_text(
+            "# Pagos recibidos vía 2Clicks\n\n"
+            "Vuelve a [[INICIO]] · Ver también [[2clicks-indice]]\n\n"
+            "## Registro\n",
+            encoding="utf-8",
+        )
+    ahora = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    with pagos.open("a", encoding="utf-8") as f:
+        f.write("- %s — %s — %s %s — [[%s]]\n" %
+                (ahora, contacto, monto if monto is not None else "?", moneda,
+                 nombre_archivo[:-3]))
+
+    return {"monto": monto, "moneda": moneda, "contacto": contacto}
+
+
+def avisar_pago_por_email(evento: str, nombre_archivo: str, datos: dict) -> None:
+    asunto = "💰 2Clicks: pago de %s%s — %s" % (
+        datos["monto"] if datos["monto"] is not None else "monto sin identificar",
+        (" %s" % datos["moneda"]) if datos["moneda"] else "",
+        datos["contacto"],
+    )
+    cuerpo = (
+        "Evento: %s\nContacto: %s\nMonto: %s %s\n\n"
+        "Detalle completo: cerebro/2clicks/%s\n"
+        "Registro de pagos: cerebro/2clicks/pagos.md"
+    ) % (evento, datos["contacto"], datos["monto"], datos["moneda"], nombre_archivo)
+
+    if not (EMAIL_HOST and EMAIL_USUARIO and EMAIL_PASSWORD and EMAIL_DESTINATARIO):
+        print("[2clicks] pago detectado pero el email no está configurado "
+              "(ver cerebro/2clicks/como-conectar-2clicks.md) -- queda igual en "
+              "cerebro/2clicks/pagos.md", file=sys.stderr)
+        return
+
+    msg = EmailMessage()
+    msg["Subject"] = asunto
+    msg["From"] = EMAIL_USUARIO
+    msg["To"] = EMAIL_DESTINATARIO
+    msg.set_content(cuerpo)
+    try:
+        with smtplib.SMTP(EMAIL_HOST, EMAIL_PUERTO, timeout=10) as s:
+            s.starttls()
+            s.login(EMAIL_USUARIO, EMAIL_PASSWORD)
+            s.send_message(msg)
+        print("[2clicks] aviso de pago mandado a %s" % EMAIL_DESTINATARIO, file=sys.stderr)
+    except Exception as e:
+        print("[2clicks] no pude mandar el aviso de pago por email: %s" % e, file=sys.stderr)
+
+
 def guardar(payload: dict) -> str:
     CARPETA.mkdir(parents=True, exist_ok=True)
     nombre_archivo, contenido, evento = construir_nota(payload)
     (CARPETA / nombre_archivo).write_text(contenido, encoding="utf-8")
     actualizar_indice(nombre_archivo, evento)
+
+    if es_pago(evento, payload):
+        datos = registrar_pago(nombre_archivo, evento, payload)
+        avisar_pago_por_email(evento, nombre_archivo, datos)
 
     try:
         subprocess.run(["git", "-C", str(CEREBRO), "add", "-A"], capture_output=True, timeout=5)
