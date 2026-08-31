@@ -8,4 +8,5 @@
 - [[mis-reglas]] — cómo quiero que mi IA trabaje conmigo
 
 ## Lo que estoy construyendo
-_Conforme construya cosas, aquí van a aparecer enlaces a mis proyectos._
+- [[hilos-abiertos]] — proyecto renacer-omnisalud, qué está en progreso ahora
+- [[programa-mentoria]] — estructura del programa de mentoría (webinar + 3 meses grupal)
