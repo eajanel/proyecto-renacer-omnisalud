@@ -7,9 +7,27 @@
   "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
-    { "query": "path:memoria",    "color": { "a": 1, "rgb": 15900733 } },
-    { "query": "path:proyectos",  "color": { "a": 1, "rgb": 4180446  } },
-    { "query": "path:pendientes", "color": { "a": 1, "rgb": 9149868  } }
+    {
+      "query": "path:memoria",
+      "color": {
+        "a": 1,
+        "rgb": 15900733
+      }
+    },
+    {
+      "query": "path:proyectos",
+      "color": {
+        "a": 1,
+        "rgb": 4180446
+      }
+    },
+    {
+      "query": "path:pendientes",
+      "color": {
+        "a": 1,
+        "rgb": 9149868
+      }
+    }
   ],
   "collapse-display": false,
   "showArrow": true,
@@ -22,5 +40,5 @@
   "linkStrength": 0.85,
   "linkDistance": 210,
   "scale": 1,
-  "close": false
+  "close": true
 }
