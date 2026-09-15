@@ -10,3 +10,5 @@
 ## Lo que estoy construyendo
 - [[hilos-abiertos]] — proyecto renacer-omnisalud, qué está en progreso ahora
 - [[programa-mentoria]] — estructura del programa de mentoría (webinar + 3 meses grupal)
+- [[contenido-redes]] — plan de contenido para Instagram, TikTok, YouTube, Facebook
+- [[ads]] — plan de anuncios pagados
