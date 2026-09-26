@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción · Renacer OmniSalud</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    El cobro lo hace tu pasarela (Stripe Payment Link, Mercado Pago, Hotmart, PayPal…).
+    Esta página junta los datos del cliente y lo manda al link que pongas en config.js
+    (linkPago / linkPagoPlazos). En tu pasarela configura que, al terminar el pago,
+    regrese a:  https://TU-DOMINIO/gracias.html?compra=1
+  -->
+</head>
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <a class="logo" href="ventas.html"><span class="logo-mark">R</span><span data-cfg="marca"></span></a>
+      <span style="font-size: .9rem; color: var(--gris);">🔒 Inscripción segura</span>
+    </div>
+  </header>
+
+  <main class="contenedor checkout">
+    <form class="caja-form" data-compra>
+      <div class="pasos">
+        <span class="activo">1. Tus datos</span>
+        <span>2. Pago seguro</span>
+        <span>3. ¡Bienvenido!</span>
+      </div>
+      <h1 style="font-size: 1.8rem;">Estás a un paso de empezar tu renacer</h1>
+      <p style="color: var(--gris);">Llena tus datos para enviarte tu acceso al programa.</p>
+
+      <input type="hidden" name="producto" value="programa-renacer-12-semanas">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="campo">
+        <label for="whatsapp">WhatsApp</label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" required>
+      </div>
+
+      <h3 style="margin-top: 26px;">Forma de pago</h3>
+      <label class="plan">
+        <input type="radio" name="plan" value="contado" checked>
+        <span><b>Un solo pago</b><small data-cfg="precio"></small></span>
+      </label>
+      <div data-if="pagosPlazos">
+        <label class="plan">
+          <input type="radio" name="plan" value="plazos">
+          <span><b>Pagos a plazos</b><small data-cfg="pagosPlazos"></small></span>
+        </label>
+      </div>
+
+      <label class="check-legal">
+        <input type="checkbox" name="acepta_aviso" value="si" required>
+        <span>Entiendo que Edgar comparte su experiencia personal, que el programa no sustituye la atención médica y que no modificaré mis medicamentos sin supervisión de mi doctor. Acepto los <a href="#">términos y condiciones</a> y el <a href="#">aviso de privacidad</a>.</span>
+      </label>
+
+      <button class="btn bloque" type="submit">Continuar al pago seguro →</button>
+      <div class="seguro">
+        <span>🔒 Conexión cifrada</span>
+        <span>💳 Tarjeta de crédito o débito</span>
+      </div>
+    </form>
+
+    <aside class="resumen">
+      <div class="tarjeta">
+        <span class="eyebrow">Tu inscripción</span>
+        <h3 data-cfg="programa"></h3>
+        <ul class="checks" style="margin-top: 16px;">
+          <li>12 semanas de mentoría grupal</li>
+          <li>1 llamada en vivo por semana (Zoom)</li>
+          <li>Protocolo completo de 3 fases</li>
+          <li>Reprogramación mental nocturna</li>
+          <li>Ayuno intermitente gradual</li>
+          <li>Plan de mantenimiento</li>
+        </ul>
+        <div class="linea"><span>Programa</span><span data-cfg="precio"></span></div>
+        <div class="linea total"><span>Total</span><span data-cfg="precio"></span></div>
+      </div>
+
+      <div class="garantia" data-if="garantiaDias" style="margin-top: 20px;">
+        <div class="escudo" style="font-size: 2.2rem;">🛡️</div>
+        <p><strong>Garantía de <span data-cfg="garantiaDias"></span> días.</strong> Si no es para ti, te devuelvo tu dinero.</p>
+      </div>
+
+      <div class="tarjeta" style="margin-top: 20px;">
+        <p style="font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--verde-oscuro);">“No esperes a que tu cuerpo te grite como me gritó a mí. Empieza hoy.”</p>
+        <p style="margin: 0; font-weight: 600;">— Edgar, fundador de Renacer OmniSalud</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor centro">
+      <p>© <span data-year></span> <span data-cfg="marca"></span>. Todos los derechos reservados.</p>
+      <p>¿Dudas antes de inscribirte? <span data-cfg="emailContacto"></span></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

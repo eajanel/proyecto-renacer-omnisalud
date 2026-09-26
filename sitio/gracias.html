@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Renacer OmniSalud · ¡Gracias!</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    Esta página tiene 2 modos:
+      gracias.html            → después de registrarse a la clase gratuita
+      gracias.html?compra=1   → después de pagar el programa
+    Configura tu pasarela de pago (Stripe, Mercado Pago, Hotmart…) para que,
+    al completar el pago, regrese a:  https://TU-DOMINIO/gracias.html?compra=1
+  -->
+</head>
+<body>
+
+  <header class="header">
+    <div class="contenedor">
+      <a class="logo" href="index.html"><span class="logo-mark">R</span><span data-cfg="marca"></span></a>
+    </div>
+  </header>
+
+  <!-- ========== MODO: REGISTRO A LA CLASE ========== -->
+  <div data-modo="registro">
+    <section class="gracias-hero">
+      <div class="contenedor angosto">
+        <div class="icono-ok">✓</div>
+        <span class="eyebrow">Paso 1 de 3 completado</span>
+        <h1>¡Tu lugar está apartado<span data-nombre></span>!</h1>
+        <p class="lead">Pero todavía no terminas. Haz estos 3 pasos para que no te pierdas la clase.</p>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 70px;">
+      <div class="pasos-gracias contenedor">
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Anota la fecha en tu calendario</h3>
+            <p>📅 <strong data-cfg="fechaClase"></strong><br>La clase es en vivo por Zoom. Conéctate 5 minutos antes.</p>
+          </div>
+        </div>
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Únete al grupo de WhatsApp</h3>
+            <p>Ahí te mando el link de Zoom y los recordatorios. <strong>Es la forma más segura de no perdértela.</strong></p>
+            <a class="btn verde" data-cfg-href="linkWhatsapp" href="#" target="_blank" rel="noopener">💬 Unirme al grupo de WhatsApp</a>
+          </div>
+        </div>
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Revisa tu correo</h3>
+            <p>Te llegará la confirmación. Si no la ves, busca en <strong>Spam</strong> o <strong>Promociones</strong> y márcala como “no es spam”.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion clara">
+      <div class="contenedor angosto centro">
+        <span class="eyebrow">Un mensaje de Edgar</span>
+        <h2>Ya diste el primer paso, y es el más importante</h2>
+        <p class="lead">Registrarte ya es una decisión de tu mente. Así empezó todo para mí: primero decidí que quería vivir distinto. Lo demás vino después.</p>
+        <p>Llega a la clase con papel y pluma, y si puedes, con alguien de tu familia que también quiera cambiar. <strong>Nos vemos en vivo.</strong></p>
+        <p style="margin-top: 30px; font-size: .95rem; color: var(--gris);">¿Ya estás listo y no quieres esperar a la clase?<br><a href="ventas.html">Conoce el <span data-cfg="programa"></span> →</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== MODO: COMPRA DEL PROGRAMA ========== -->
+  <div data-modo="compra">
+    <section class="gracias-hero">
+      <div class="contenedor angosto">
+        <div class="icono-ok">🎉</div>
+        <span class="eyebrow">Pago confirmado</span>
+        <h1>¡Bienvenido a tu renacer<span data-nombre></span>!</h1>
+        <p class="lead">Acabas de tomar una de las decisiones más importantes para tu salud. A partir de hoy no vas solo: vamos juntos las próximas 12 semanas.</p>
+      </div>
+    </section>
+
+    <section style="padding-bottom: 70px;">
+      <div class="pasos-gracias contenedor">
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Revisa tu correo</h3>
+            <p>Te llegó el recibo de tu pago y la información de bienvenida. Si no lo ves en unos minutos, busca en <strong>Spam</strong> o <strong>Promociones</strong>.</p>
+          </div>
+        </div>
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Entra al grupo del programa</h3>
+            <p>Ahí compartimos los links de las llamadas semanales, avisos y avances del grupo.</p>
+            <a class="btn verde" data-cfg-href="linkWhatsapp" href="#" target="_blank" rel="noopener">💬 Entrar al grupo</a>
+          </div>
+        </div>
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Toma tus medidas de inicio</h3>
+            <p>Antes de la primera llamada anota tu <strong>peso, presión arterial y glucosa</strong> (si puedes, con análisis recientes de tu médico) y cómo te sientes de ánimo del 1 al 10. En la semana 12 los vamos a comparar.</p>
+          </div>
+        </div>
+        <div class="paso-g">
+          <div class="tarjeta">
+            <h3>Platica con tu médico</h3>
+            <p>Si tomas medicamento para la glucosa o la presión, avísale a tu doctor que vas a cambiar tu alimentación y empezar ayuno intermitente, para que ajuste tu tratamiento si hace falta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion clara">
+      <div class="contenedor angosto centro">
+        <h2>Nos vemos en la primera llamada</h2>
+        <p class="lead">Yo también empecé con miedo y sin saber si iba a poder. Hoy estoy vivito y coleando. Tú también puedes.</p>
+        <p>¿Dudas con tu acceso? Escríbeme: <span data-cfg="emailContacto"></span></p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="contenedor centro">
+      <p>© <span data-year></span> <span data-cfg="marca"></span>. Todos los derechos reservados.</p>
+      <p>Edgar comparte su experiencia personal; no es médico. Este contenido no sustituye la atención médica profesional.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

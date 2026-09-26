@@ -7,7 +7,7 @@ Vuelve a [[INICIO]] · Enlaza con [[mi-negocio]] · [[hilos-abiertos]] · pendie
 - **Programa:** mentoría grupal de 3 meses (12 semanas), 1 llamada grupal por semana.
 - **Tamaño de grupo:** sin tope fijo — Edgar quiere llegar a miles de personas. Ver tensión operativa en [[mentoria]] (pendientes) porque es fundador solo, sin equipo.
 - **Público objetivo:** 25-60 años con diabetes grado 2, presión arterial alta, sobrepeso, depresión profunda (de [[mi-negocio]]).
-- **Diferenciador:** la historia personal de Edgar — superó presión arterial alta, diabetes grado 3, sobrepeso y depresión profunda. Es prueba viva, no teoría.
+- **Diferenciador:** la historia personal de Edgar — superó presión arterial alta, diabetes grado 3, sobrepeso, depresión profunda y **sobrevivió a un derrame cerebral** (dato confirmado por Edgar 2026-09-26). Hoy "vivito y coleando". Es prueba viva, no teoría.
 
 ## Protocolo — 3 fases (12 semanas)
 
