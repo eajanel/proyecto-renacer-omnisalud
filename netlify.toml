@@ -1,0 +1,14 @@
+# Netlify publica SOLO la carpeta sitio/ (tus notas de cerebro/ nunca se hacen públicas)
+[build]
+  publish = "sitio"
+  command = ""
+
+# Que la página de gracias y la de compra no aparezcan en Google
+[[headers]]
+  for = "/gracias.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+[[headers]]
+  for = "/compra.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
